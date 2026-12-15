@@ -16,12 +16,12 @@ This is a portfolio project by one student. It is built from a public descriptio
 4. **The broker agent answers only from its own document store.** If the answer is not in the documents, it must escalate to the human "client" and never guess.
 5. **Every extracted or asserted value carries a citation** (document id plus character span). A validator in `src/prebind/protocol/validate.py` must reject any citation whose span does not exist or does not contain the claimed value after normalisation.
 6. **All model calls go through `src/prebind/llm/client.py`.** It has three modes, `live`, `record` and `replay`, selected by `PREBIND_LLM_MODE`. Tests always run in `replay` mode with no network access. Never call the Anthropic SDK directly from anywhere else.
-7. **No secrets in the repo.** Read `ANTHROPIC_API_KEY` from the environment. Keep `.env` in `.gitignore`. Never print keys.
+7. **No secrets in the repo.** Read `FIREWORKS_API_KEY` (or `ANTHROPIC_API_KEY`) from the environment. Keep `.env` in `.gitignore`. Never print keys.
 8. **Never inflate results.** Report numbers exactly as the eval harness produces them, including bad ones. Do not tune on the test split. Do not compare synthetic results to any company's published statistics as if they were equivalent.
 
 ## Workflow rules
 
-- **Work in phases** as defined in `PLAN.md`. Do not start phase N+1 until phase N's acceptance tests pass and the user has confirmed.
+- **Work in phases** as defined in `PLAN.md`. Do not start phase N+1 until phase N's acceptance tests pass. The user approved running phases 2 to 6 without stopping (2026-12-15). Still stop for a missing API key, when the spending limit is reached, or when a result means the design must change.
 - **Tests first.** For each component, write the failing test from the acceptance criteria, then implement.
 - **Explain as you go.** At the end of each phase, append an entry to `docs/LEARNING_LOG.md` covering what was built, why this design was chosen, what alternatives were rejected, and what could go wrong. Write it for someone who has to explain the code in an interview.
 - **Record decisions** in `docs/DECISIONS.md` (date, decision, reason). Do this whenever you choose between reasonable options.
@@ -34,7 +34,7 @@ This is a portfolio project by one student. It is built from a public descriptio
 - Pydantic v2 for every schema (risk, messages, configs)
 - FastAPI plus Jinja2 plus HTMX for the human console (no heavy front-end framework)
 - SQLite for thread storage, with plain `sqlite3` or SQLModel
-- Anthropic Python SDK, wrapped by `llm/client.py`. The model name comes from `PREBIND_MODEL` and must not be hard-coded.
+- Anthropic Python SDK, wrapped by `llm/client.py` and pointed at Fireworks' compatible endpoint by `PREBIND_BASE_URL`. The model name comes from `PREBIND_MODEL` and must not be hard-coded. Settings are in `.env.example`; the key goes in `.env`.
 - pytest, ruff and mypy (strict on `schemas/` and `protocol/`)
 - Docker for the final demo
 
@@ -106,8 +106,8 @@ uv run pytest                            # all tests (replay mode, no network)
 uv run pytest tests/adversarial          # injection and policy tests
 uv run ruff check . && uv run mypy src   # lint and types
 uv run python -m prebind.generator --seed 3   # read a dev case and its answer key (held-out seeds are refused)
-PREBIND_LLM_MODE=record uv run python -m prebind.eval.runner --seed 1 --n 50   # record new calls
-PREBIND_LLM_MODE=replay uv run python -m prebind.eval.runner --seed 1 --n 50   # reproduce a run
+PREBIND_LLM_MODE=record uv run --env-file .env.example --env-file .env python -m prebind.eval.runner --seed 1 --n 50   # record new calls (costs money)
+uv run --env-file .env.example python -m prebind.eval.runner --seed 1 --n 50   # reproduce a run, no key needed
 uv run uvicorn prebind.console.app:app --reload   # human console
 ```
 

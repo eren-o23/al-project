@@ -54,10 +54,14 @@ class Assertion(Strict):
         return canonical
 
 
+def canonical_text(value: JsonValue) -> str:
+    """Equal for values that differ only in capitals or spacing."""
+    return " ".join(json.dumps(value, sort_keys=True, ensure_ascii=False).casefold().split())
+
+
 def distinct_values(assertions: Iterable[Assertion]) -> int:
     """How many different values are asserted. Two or more for one field is a conflict."""
-    # ponytail: exact match, so "Acme Ltd" and "ACME LTD" differ; phase 3 normalisation fixes that
-    return len({json.dumps(a.value, sort_keys=True) for a in assertions})
+    return len({canonical_text(a.value) for a in assertions})
 
 
 # --- payloads -------------------------------------------------------------------------------

@@ -4,6 +4,7 @@ PLAN.md
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Python
 .venv/

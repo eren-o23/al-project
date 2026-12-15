@@ -16,4 +16,4 @@ def test_only_the_llm_client_imports_the_sdk() -> None:
 
 def test_no_hard_coded_model_names() -> None:
     files = [*(ROOT / "src").rglob("*.py"), *(ROOT / "configs").glob("*.yaml")]
-    assert [p for p in files if re.search(r"claude-\w", p.read_text())] == []
+    assert [p for p in files if re.search(r"claude-\w|accounts/", p.read_text())] == []
