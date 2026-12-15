@@ -1,10 +1,12 @@
 """The full system under test: two agents, the state machine and a simulated client."""
 
+from collections.abc import Sequence
 from datetime import UTC, datetime, time, timedelta
 from itertools import count
 
 from prebind.agents.broker import Broker
 from prebind.agents.desk import run_thread
+from prebind.agents.extraction import Extraction
 from prebind.agents.underwriter import Underwriter
 from prebind.eval.client_sim import client_reply
 from prebind.eval.context import Context
@@ -12,22 +14,35 @@ from prebind.eval.metrics import CaseResult, Outcome
 from prebind.generator import Case
 from prebind.llm.meter import Meter
 from prebind.protocol.thread import Thread
-from prebind.schemas.messages import ClientQueryPayload, ClientResponsePayload
+from prebind.schemas.documents import Document
+from prebind.schemas.messages import Assertion, ClientQueryPayload, ClientResponsePayload
 from prebind.schemas.risk import FieldName
 
 OUTCOMES: dict[str, Outcome] = {"QuoteReady": "quote", "Decline": "decline", "Referral": "referral"}
 
 
-def run_a2a(case: Case, ctx: Context) -> tuple[CaseResult, Thread]:
+class _TrustingBroker(Broker):
+    """Skips the citation checks, so that the attack tests can measure what they add."""
+
+    def _checked(
+        self, extraction: Extraction, documents: Sequence[Document]
+    ) -> dict[FieldName, tuple[Assertion, ...]]:
+        found: dict[FieldName, tuple[Assertion, ...]] = {}
+        for a in extraction.assertions:
+            found[a.field] = (*found.get(a.field, ()), a)
+        return found
+
+
+def run_a2a(case: Case, ctx: Context, check_citations: bool = True) -> tuple[CaseResult, Thread]:
     meter, limit = Meter(ctx.llm), ctx.controls.min_confidence
-    broker = Broker(meter, case.documents, limit)
+    broker = (Broker if check_citations else _TrustingBroker)(meter, case.documents, limit)
     underwriter = Underwriter(meter, ctx.appetite, ctx.checklist, limit, case.submitted_on)
     # A made-up clock, so a replayed thread is identical down to its timestamps.
     minutes, opened = count(), datetime.combine(case.submitted_on, time(9), tzinfo=UTC)
     thread = Thread(
         f"thr_{case.seed:04}",
         ctx.controls.max_rounds,
-        documents=case.documents,
+        documents=case.documents if check_citations else None,
         now=lambda: opened + timedelta(minutes=next(minutes)),
         controls=ctx.controls,
     )
