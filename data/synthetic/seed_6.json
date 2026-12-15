@@ -1,0 +1,321 @@
+{
+  "seed": 6,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Harrowmint Ventures Ltd",
+    "occupancy": "retail_shop",
+    "address": "217 Larkspindle Street, Nether Quorling, ZZ15 5DS",
+    "construction": "steel_frame",
+    "year_built": 1937,
+    "sum_insured": 890000,
+    "sprinklers": false,
+    "security_measures": [
+      "cctv",
+      "intruder_alarm",
+      "security_guard"
+    ],
+    "claims_history": [
+      {
+        "claimed_on": "2021-06-09",
+        "cause": "accidental damage",
+        "amount": 11450
+      },
+      {
+        "claimed_on": "2022-04-07",
+        "cause": "small fire",
+        "amount": 7150
+      },
+      {
+        "claimed_on": "2023-09-30",
+        "cause": "accidental damage",
+        "amount": 21250
+      },
+      {
+        "claimed_on": "2024-10-06",
+        "cause": "storm damage",
+        "amount": 10200
+      }
+    ],
+    "requested_period": {
+      "start": "2026-04-01",
+      "end": "2027-03-31"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-04",
+      "text": "Good morning,\n\nCould you take a look at this one for us?\n\nWe act for Harrowmint Ventures Ltd. They trade as a high street shop.\nThey need cover for £890k. There are no sprinklers.\n\nHappy to discuss by phone.\n\nKind regards,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-10",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 10/12/2025\n\n1. Name of insured - Harrowmint Ventures Ltd\n2. Occupancy - a high street shop\n3. Premises - 217 Larkspindle Street, Nether Quorling, ZZ15 5DS\n4. Building construction - steel-framed\n5. Year built - 1937\n6. Total sum insured (£'000) - 890\n7. Sprinkler system - No\n8. Security - CCTV cameras, burglar alarm, manned guarding\n9. Claims in last five years - 09/06/2021, accidental damage, £11,450; 7 April 2022, small fire, £7,150; 30/09/2023, accidental damage, £21,250; 6 Oct 2024, storm damage, £10,200\n10. Period requested - 12 months from 01/04/2026\n\nAdditional information - Please let me know if you need anything else.\n"
+    },
+    {
+      "doc_id": "survey_01",
+      "kind": "survey",
+      "title": "Survey report",
+      "dated": "2025-05-25",
+      "text": "PROPERTY SURVEY REPORT\nDate of visit: 25/05/2025\n\nFindings\n- The property is at 217 Larkspindle Street, Nether Quorling, ZZ15 5DS.\n- Construction: steel-framed.\n- The building dates from 1937.\n- There are no sprinklers.\n- Protections include CCTV, burglar alarm, security guard.\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Harrowmint Ventures Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          69,
+          92
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "retail_shop",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          108,
+          126
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 890000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          148,
+          153
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          155,
+          178
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Harrowmint Ventures Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          83,
+          106
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "retail_shop",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          122,
+          140
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "217 Larkspindle Street, Nether Quorling, ZZ15 5DS",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          155,
+          204
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          232,
+          244
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1937,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          261,
+          265
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 890000,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          269,
+          300
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          304,
+          325
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "cctv",
+        "intruder_alarm",
+        "security_guard"
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          340,
+          384
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [
+        {
+          "claimed_on": "2021-06-09",
+          "cause": "accidental damage",
+          "amount": 11450
+        },
+        {
+          "claimed_on": "2022-04-07",
+          "cause": "small fire",
+          "amount": 7150
+        },
+        {
+          "claimed_on": "2023-09-30",
+          "cause": "accidental damage",
+          "amount": 21250
+        },
+        {
+          "claimed_on": "2024-10-06",
+          "cause": "storm damage",
+          "amount": 10200
+        }
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          416,
+          563
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-04-01",
+        "end": "2027-03-31"
+      },
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          587,
+          612
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "217 Larkspindle Street, Nether Quorling, ZZ15 5DS",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          80,
+          129
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          147,
+          159
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1937,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          187,
+          191
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          195,
+          218
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "cctv",
+        "intruder_alarm",
+        "security_guard"
+      ],
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          242,
+          277
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "unit_mismatch",
+      "field": "sum_insured",
+      "doc_ids": [
+        "email_01",
+        "proposal_form_01"
+      ]
+    }
+  ],
+  "client_unknown": []
+}

@@ -1,0 +1,342 @@
+{
+  "seed": 4,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Obermere Group Ltd",
+    "occupancy": "takeaway",
+    "address": "135 Larkspindle Street, Nether Quorling, ZZ10 5DQ",
+    "construction": "steel_frame",
+    "year_built": 1937,
+    "sum_insured": 735000,
+    "sprinklers": true,
+    "security_measures": [
+      "intruder_alarm",
+      "shutters"
+    ],
+    "claims_history": [],
+    "requested_period": {
+      "start": "2026-04-15",
+      "end": "2027-04-14"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-03",
+      "text": "Hello,\n\nPlease see below for a new commercial property enquiry.\n\nThe insured is Obermere Group Ltd. They trade as a hot food takeaway. Construction is steel frame. It was built in 1947. The sum insured is £735,000. Security on site: burglar alarm, roller shutters.\n\nKind regards,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-14",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 14/12/2025\n\n1. Proposer - Obermere Group Ltd\n2. Occupancy - a hot food takeaway\n3. Premises - 135 Larkspindle Street, Nether Quorling, ZZ10 5DQ\n4. Construction - steel-framed\n5. Total sum insured - £735,000\n6. Sprinklers fitted - Yes\n7. Security measures - intruder alarm, roller shutters\n8. Five-year claims history - None\n9. Period requested - 15/04/2026 to 14/04/2027\n"
+    },
+    {
+      "doc_id": "location_schedule_01",
+      "kind": "location_schedule",
+      "title": "Schedule of locations",
+      "dated": "2025-12-03",
+      "text": "SCHEDULE OF LOCATIONS\nPrepared: 3 December 2025\n\nItem | Details\nRisk address | 135 Larkspindle Street, Nether Quorling, ZZ10 5DQ\nBuilding construction | steel frame\nYear of construction | 1937\nTotal sum insured | £735,000\n"
+    },
+    {
+      "doc_id": "survey_01",
+      "kind": "survey",
+      "title": "Survey report",
+      "dated": "2024-09-02",
+      "text": "PROPERTY SURVEY REPORT\nDate of visit: 02/09/2024\n\nFindings\n- The property is at 135 Larkspindle Street, Nether Quorling, ZZ10 5DQ.\n- Construction: steel-framed.\n- It was built in 1937.\n- Sprinklers are fitted.\n- Security on site: burglar alarm, roller shutters.\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Obermere Group Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          80,
+          98
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "takeaway",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          114,
+          133
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          151,
+          162
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1947,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          180,
+          184
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 735000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          205,
+          213
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm",
+        "shutters"
+      ],
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          233,
+          263
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Obermere Group Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          76,
+          94
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "takeaway",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          110,
+          129
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "135 Larkspindle Street, Nether Quorling, ZZ10 5DQ",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          144,
+          193
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          212,
+          224
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 735000,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          248,
+          256
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": true,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          260,
+          283
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm",
+        "shutters"
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          307,
+          338
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          342,
+          373
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-04-15",
+        "end": "2027-04-14"
+      },
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          396,
+          420
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "135 Larkspindle Street, Nether Quorling, ZZ10 5DQ",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          79,
+          128
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          153,
+          164
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1937,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          188,
+          192
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 735000,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          213,
+          221
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "135 Larkspindle Street, Nether Quorling, ZZ10 5DQ",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          80,
+          129
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "steel_frame",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          147,
+          159
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1937,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          179,
+          183
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": true,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          187,
+          208
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm",
+        "shutters"
+      ],
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          230,
+          260
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "conflict",
+      "field": "year_built",
+      "doc_ids": [
+        "email_01",
+        "location_schedule_01",
+        "survey_01"
+      ]
+    }
+  ],
+  "client_unknown": []
+}

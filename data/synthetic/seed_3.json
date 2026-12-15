@@ -1,0 +1,223 @@
+{
+  "seed": 3,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Quillfern Enterprises Ltd",
+    "occupancy": "hairdresser",
+    "address": "288 Copperwell Road, Westermoss, ZZ13 2DS",
+    "construction": "composite_panel",
+    "year_built": 1933,
+    "sum_insured": 735000,
+    "sprinklers": false,
+    "security_measures": [
+      "intruder_alarm"
+    ],
+    "claims_history": [],
+    "requested_period": {
+      "start": "2026-02-15",
+      "end": "2027-02-14"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-04",
+      "text": "Hello,\n\nCould you take a look at this one for us?\n\nWe act for Quillfern Enterprises Ltd. The business is a hairdresser. They need cover for £735,000.\nSprinklers are not fitted.\n\nPlease let me know if you need anything else.\n\nBest,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-20",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 20 Dec 2025\n\n1. Name of insured - Quillfern Enterprises Ltd\n2. Use of premises - a hair salon\n3. Address - 288 Copperwell Road, Westermoss, ZZ13 2DS\n4. Building construction - insulated composite panels\n5. Sprinklers fitted - No\n6. Security - intruder alarm\n7. Claims in last five years - None\n"
+    },
+    {
+      "doc_id": "location_schedule_01",
+      "kind": "location_schedule",
+      "title": "Schedule of locations",
+      "dated": "2025-11-30",
+      "text": "SCHEDULE OF LOCATIONS\nPrepared: 30 Nov 2025\n\nItem | Details\nPremises | 288 Copperwell Road, Westermoss, ZZ13 2DS\nBuilding construction | insulated composite panels\nYear built | 1933\nTotal sum insured | GBP 735,000\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Quillfern Enterprises Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          62,
+          87
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "hairdresser",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          105,
+          118
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 735000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          140,
+          148
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          150,
+          175
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Quillfern Enterprises Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          84,
+          109
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "hairdresser",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          131,
+          143
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "288 Copperwell Road, Westermoss, ZZ13 2DS",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          157,
+          198
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "composite_panel",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          226,
+          252
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          256,
+          278
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm"
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          293,
+          307
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          311,
+          343
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "288 Copperwell Road, Westermoss, ZZ13 2DS",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          71,
+          112
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "composite_panel",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          137,
+          163
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1933,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          177,
+          181
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 735000,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          202,
+          213
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "missing_field",
+      "field": "requested_period",
+      "doc_ids": []
+    }
+  ],
+  "client_unknown": [
+    "requested_period"
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "seed": 8,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Pellbrook Trading Ltd",
+    "occupancy": "woodworking",
+    "address": "80 Larkspindle Street, Dunsparrow, ZZ9 7FR",
+    "construction": "brick",
+    "year_built": 1942,
+    "sum_insured": 320000,
+    "sprinklers": true,
+    "security_measures": [
+      "cctv",
+      "intruder_alarm",
+      "security_guard"
+    ],
+    "claims_history": [
+      {
+        "claimed_on": "2025-10-25",
+        "cause": "accidental damage",
+        "amount": 8050
+      }
+    ],
+    "requested_period": {
+      "start": "2026-03-15",
+      "end": "2027-03-14"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-03",
+      "text": "Hi,\n\nNew submission for your review. Details below.\n\nThe insured is Pellbrook Trading Ltd.\nThe business is a joinery workshop. The risk address is 80 Larkspindle Street, Dunsparrow, ZZ9 7FR.\nThe sum insured is GBP 320,000.\nClaims in the last five years: 25 Oct 2025, accidental damage, £8,050. The period requested is 15 March 2026 to 14 March 2027.\n\nKind regards,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-15",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 15 December 2025\n\n1. Name of insured: Pellbrook Trading Ltd\n2. Use of premises: a woodworking shop\n3. Premises: 80 Larkspindle Street, Dunsparrow, ZZ9 7FR\n4. Building construction: brick-built\n5. Year built: 1942\n6. Sum insured: £320,000\n7. Sprinkler system: Yes\n8. Security: CCTV, intruder alarm, manned guarding\n9. Claims in last five years: 25/10/2025, accidental damage, £8,050\n10. Period of cover: 15 March 2026 to 14 March 2027\n"
+    },
+    {
+      "doc_id": "location_schedule_01",
+      "kind": "location_schedule",
+      "title": "Schedule of locations",
+      "dated": "2025-12-25",
+      "text": "SCHEDULE OF LOCATIONS\nPrepared: 25 Dec 2025\n\nItem | Details\nAddress | 80 Larkspindle Street, Dunsparrow, ZZ9 7FR\nConstruction | brick-built\nYear built | 1942\nSum insured | £320,000\n"
+    },
+    {
+      "doc_id": "survey_01",
+      "kind": "survey",
+      "title": "Survey report",
+      "dated": "2025-11-09",
+      "text": "PROPERTY SURVEY REPORT\nDate of visit: 9 Nov 2025\n\nFindings\n- The risk address is 80 Larkspindle Street, Dunsparrow, ZZ9 7FR.\n- Construction is brick-built.\n- It was built in 1942.\n- Sprinklers are fitted.\n- Security on site: CCTV cameras, intruder alarm, manned guarding.\n"
+    },
+    {
+      "doc_id": "other_01",
+      "kind": "other",
+      "title": "Policy wording",
+      "dated": "2024-09-26",
+      "text": "TRAVEL POLICY WORDING (SPECIMEN)\n\n1. The sum insured for personal belongings is £2,500.\n2. Trips must start within 12 months of the policy date.\n3. Claims for theft must be reported to the police within 24 hours.\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Pellbrook Trading Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          68,
+          89
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "woodworking",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          107,
+          125
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "80 Larkspindle Street, Dunsparrow, ZZ9 7FR",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          147,
+          189
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 320000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          210,
+          221
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [
+        {
+          "claimed_on": "2025-10-25",
+          "cause": "accidental damage",
+          "amount": 8050
+        }
+      ],
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          254,
+          292
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-03-15",
+        "end": "2027-03-14"
+      },
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          318,
+          348
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Pellbrook Trading Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          88,
+          109
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "woodworking",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          130,
+          148
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "80 Larkspindle Street, Dunsparrow, ZZ9 7FR",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          162,
+          204
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "brick",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          231,
+          242
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1942,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          258,
+          262
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 320000,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          279,
+          287
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": true,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          291,
+          312
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "cctv",
+        "intruder_alarm",
+        "security_guard"
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          326,
+          363
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [
+        {
+          "claimed_on": "2025-10-25",
+          "cause": "accidental damage",
+          "amount": 8050
+        }
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          394,
+          431
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-03-15",
+        "end": "2027-03-14"
+      },
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          453,
+          483
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "80 Larkspindle Street, Dunsparrow, ZZ9 7FR",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          70,
+          112
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "brick",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          128,
+          139
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1942,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          153,
+          157
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 320000,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          172,
+          180
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "80 Larkspindle Street, Dunsparrow, ZZ9 7FR",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          81,
+          123
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "brick",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          143,
+          154
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1942,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          174,
+          178
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": true,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          182,
+          203
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "cctv",
+        "intruder_alarm",
+        "security_guard"
+      ],
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          225,
+          270
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "irrelevant_attachment",
+      "field": null,
+      "doc_ids": [
+        "other_01"
+      ]
+    }
+  ],
+  "client_unknown": []
+}

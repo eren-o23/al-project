@@ -1,0 +1,320 @@
+{
+  "seed": 5,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Obermere Enterprises Ltd",
+    "occupancy": "cafe",
+    "address": "48 Old Thimble Way, Dunsparrow, ZZ9 3EP",
+    "construction": "concrete",
+    "year_built": 1935,
+    "sum_insured": 1500000,
+    "sprinklers": false,
+    "security_measures": [
+      "intruder_alarm"
+    ],
+    "claims_history": [
+      {
+        "claimed_on": "2021-05-06",
+        "cause": "burst pipe",
+        "amount": 18200
+      },
+      {
+        "claimed_on": "2021-08-11",
+        "cause": "small fire",
+        "amount": 15700
+      }
+    ],
+    "requested_period": {
+      "start": "2026-03-01",
+      "end": "2027-02-28"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-04",
+      "text": "Dear underwriting team,\n\nPlease see below for a new commercial property enquiry.\n\nThe insured is Obermere Enterprises Ltd.\nThe business is a tea room.\nThe sum insured is £1,500,000.\nPeriod requested: starting in the next few months.\n\nBest,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-27",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 27 Dec 2025\n\n1. Proposer | Obermere Enterprises Ltd\n2. Occupancy | a coffee shop\n3. Building construction | reinforced concrete\n4. Year built | 1935\n5. Sum insured | £1.5m\n6. Sprinkler system | No\n7. Security measures | burglar alarm\n8. Five-year claims history | 6 May 2021, burst pipe, £18,200; 11/08/2021, small fire, £15,700\n\nAdditional information | Happy to discuss by phone.\n"
+    },
+    {
+      "doc_id": "location_schedule_01",
+      "kind": "location_schedule",
+      "title": "Schedule of locations",
+      "dated": "2025-12-21",
+      "text": "SCHEDULE OF LOCATIONS\nPrepared: 21 Dec 2025\n\nItem | Details\nPremises | 48 Old Thimble Way, Dunsparrow, ZZ9 3EP\nBuilding construction | concrete\nYear built | 1935\nSum insured | £1,500,000\nNotes | Site visit can be arranged on request.\n"
+    },
+    {
+      "doc_id": "survey_01",
+      "kind": "survey",
+      "title": "Survey report",
+      "dated": "2025-12-04",
+      "text": "PROPERTY SURVEY REPORT\nDate of visit: 4 Dec 2025\n\nFindings\n- The risk address is 48 Old Thimble Way, Dunsparrow, ZZ9 3EP.\n- Construction: concrete.\n- The building dates from 1935.\n- There are no sprinklers.\n- Protections include intruder alarm.\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Obermere Enterprises Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          97,
+          121
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "cafe",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          139,
+          149
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 1500000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          170,
+          180
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": null,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          200,
+          231
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Obermere Enterprises Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          77,
+          101
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "cafe",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          117,
+          130
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "concrete",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          158,
+          177
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1935,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          194,
+          198
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 1500000,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          216,
+          221
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          225,
+          246
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm"
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          270,
+          283
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [
+        {
+          "claimed_on": "2021-05-06",
+          "cause": "burst pipe",
+          "amount": 18200
+        },
+        {
+          "claimed_on": "2021-08-11",
+          "cause": "small fire",
+          "amount": 15700
+        }
+      ],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          314,
+          378
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "48 Old Thimble Way, Dunsparrow, ZZ9 3EP",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          71,
+          110
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "concrete",
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          135,
+          143
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1935,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          157,
+          161
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 1500000,
+      "citation": {
+        "doc_id": "location_schedule_01",
+        "span": [
+          176,
+          186
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "48 Old Thimble Way, Dunsparrow, ZZ9 3EP",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          81,
+          120
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "concrete",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          138,
+          146
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 1935,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          174,
+          178
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          182,
+          205
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "intruder_alarm"
+      ],
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          229,
+          243
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "ambiguity",
+      "field": "requested_period",
+      "doc_ids": [
+        "email_01"
+      ]
+    }
+  ],
+  "client_unknown": []
+}

@@ -1,0 +1,287 @@
+{
+  "seed": 7,
+  "submitted_on": "2026-01-05",
+  "truth": {
+    "insured_name": "Pellbrook Trading Ltd",
+    "occupancy": "warehouse",
+    "address": "17 Larkspindle Street, Nether Quorling, ZZ9 9AL",
+    "construction": "brick",
+    "year_built": 2001,
+    "sum_insured": 475000,
+    "sprinklers": false,
+    "security_measures": [
+      "cctv",
+      "intruder_alarm",
+      "security_guard"
+    ],
+    "claims_history": [],
+    "requested_period": {
+      "start": "2026-03-01",
+      "end": "2026-08-31"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "email_01",
+      "kind": "email",
+      "title": "Submission email",
+      "dated": "2026-01-02",
+      "text": "Hello,\n\nCould you take a look at this one for us?\n\nWe act for Pellbrook Trading Ltd. They trade as a storage and distribution unit.\nThe property is at 17 Larkspindle Street, Nether Quorling, ZZ9 9AL. The sum insured is £475k. Sprinklers are not fitted. The period requested is 6 months from 1 March 2026.\n\nMany thanks,\nCommercial broking team\n"
+    },
+    {
+      "doc_id": "proposal_form_01",
+      "kind": "proposal_form",
+      "title": "Proposal form",
+      "dated": "2025-12-19",
+      "text": "COMMERCIAL PROPERTY PROPOSAL FORM\nDate completed: 19 Dec 2025\n\n1. Name of insured: Pellbrook Trading Ltd\n2. Use of premises: a storage and distribution unit\n3. Address: 17 Larkspindle Street, Nether Quorling, ZZ9 9AL\n4. Construction: brick\n5. Year built: 2001\n6. Sum insured: £475k\n7. Sprinklers fitted: No\n8. Five-year claims history: None\n9. Period requested: 6 months from 1 Mar 2026\n\nAdditional information: Site visit can be arranged on request.\n"
+    },
+    {
+      "doc_id": "survey_01",
+      "kind": "survey",
+      "title": "Survey report",
+      "dated": "2020-04-20",
+      "text": "PROPERTY SURVEY REPORT\nDate of visit: 20 April 2020\n\nFindings\n- The risk address is 17 Larkspindle Street, Nether Quorling, ZZ9 9AL.\n- Construction: brick.\n- It was built in 2001.\n- Sprinklers are not fitted.\n- Protections include CCTV cameras, burglar alarm.\n"
+    }
+  ],
+  "mentions": [
+    {
+      "field": "insured_name",
+      "value": "Pellbrook Trading Ltd",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          62,
+          83
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "warehouse",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          99,
+          130
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "17 Larkspindle Street, Nether Quorling, ZZ9 9AL",
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          151,
+          198
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 475000,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          219,
+          224
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          226,
+          251
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-03-01",
+        "end": "2026-08-31"
+      },
+      "citation": {
+        "doc_id": "email_01",
+        "span": [
+          277,
+          303
+        ]
+      }
+    },
+    {
+      "field": "insured_name",
+      "value": "Pellbrook Trading Ltd",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          83,
+          104
+        ]
+      }
+    },
+    {
+      "field": "occupancy",
+      "value": "warehouse",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          125,
+          156
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "17 Larkspindle Street, Nether Quorling, ZZ9 9AL",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          169,
+          216
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "brick",
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          234,
+          239
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 2001,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          255,
+          259
+        ]
+      }
+    },
+    {
+      "field": "sum_insured",
+      "value": 475000,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          276,
+          281
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          285,
+          306
+        ]
+      }
+    },
+    {
+      "field": "claims_history",
+      "value": [],
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          310,
+          340
+        ]
+      }
+    },
+    {
+      "field": "requested_period",
+      "value": {
+        "start": "2026-03-01",
+        "end": "2026-08-31"
+      },
+      "citation": {
+        "doc_id": "proposal_form_01",
+        "span": [
+          362,
+          386
+        ]
+      }
+    },
+    {
+      "field": "address",
+      "value": "17 Larkspindle Street, Nether Quorling, ZZ9 9AL",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          84,
+          131
+        ]
+      }
+    },
+    {
+      "field": "construction",
+      "value": "brick",
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          149,
+          154
+        ]
+      }
+    },
+    {
+      "field": "year_built",
+      "value": 2001,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          174,
+          178
+        ]
+      }
+    },
+    {
+      "field": "sprinklers",
+      "value": false,
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          182,
+          207
+        ]
+      }
+    },
+    {
+      "field": "security_measures",
+      "value": [
+        "cctv",
+        "intruder_alarm"
+      ],
+      "citation": {
+        "doc_id": "survey_01",
+        "span": [
+          231,
+          258
+        ]
+      }
+    }
+  ],
+  "defects": [
+    {
+      "type": "stale_document",
+      "field": "security_measures",
+      "doc_ids": [
+        "survey_01"
+      ]
+    }
+  ],
+  "client_unknown": []
+}
