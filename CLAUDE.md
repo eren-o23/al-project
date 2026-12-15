@@ -105,6 +105,7 @@ uv sync                                  # install
 uv run pytest                            # all tests (replay mode, no network)
 uv run pytest tests/adversarial          # injection and policy tests
 uv run ruff check . && uv run mypy src   # lint and types
+uv run python -m prebind.generator --seed 3   # read a dev case and its answer key (held-out seeds are refused)
 PREBIND_LLM_MODE=record uv run python -m prebind.eval.runner --seed 1 --n 50   # record new calls
 PREBIND_LLM_MODE=replay uv run python -m prebind.eval.runner --seed 1 --n 50   # reproduce a run
 uv run uvicorn prebind.console.app:app --reload   # human console

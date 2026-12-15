@@ -2,7 +2,7 @@
 
 A research prototype in which two LLM agents, a broker agent and an underwriter agent, work through a commercial property submission by exchanging typed, validated messages. A human approves every decision.
 
-**Status:** phase 0 (schemas, configs and acceptance tests). There are no agents and no results yet.
+**Status:** phase 1 (schemas, configs and the synthetic data generator). There are no agents and no results yet.
 
 ## What this is not
 
@@ -16,6 +16,7 @@ A research prototype in which two LLM agents, a broker agent and an underwriter 
 uv sync
 uv run pytest
 uv run ruff check . && uv run mypy src
+uv run python -m prebind.generator --seed 3   # read a synthetic case next to its answer key
 ```
 
 Some tests are marked as expected failures. They describe components that later phases will build.

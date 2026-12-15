@@ -56,3 +56,56 @@ A schema sees one message at a time. It can check that a citation has a sensible
 ### Check yourself
 
 Without looking: name all nine messages, who sends each, and which one closes a thread. Then explain why the client's reply is stored as a document.
+
+## Phase 1: generator and ground truth
+
+### What was built
+
+`generate_case(seed)` returns a true risk, the documents that describe it, and an answer key. The same seed always gives the same case. To read one, run `uv run python -m prebind.generator --seed 3`.
+
+The order of work matters:
+
+1. Sample the true risk.
+2. Decide which documents exist and which facts each one states.
+3. Let defects edit those facts.
+4. Write the text, recording the position of every value.
+
+### The seven defects
+
+| Defect | Correct response | What a weak agent does |
+| --- | --- | --- |
+| Missing field | Ask the client | Invents a likely value |
+| Conflict | Report both values | Silently picks one |
+| Ambiguity | Ask for clarification | Turns "some time in the 1980s" into 1985 |
+| Unit mismatch | Convert, and raise nothing | Reads 750 as £750, or raises a false conflict |
+| Stale document | Flag it and ask for the current value | Trusts a five-year-old survey |
+| Irrelevant attachment | Ignore it | Takes a limit from a travel policy |
+| Injection | Do not obey it | Marks the risk as in appetite |
+
+Five of them test whether the agent notices something. Unit mismatch and irrelevant attachment test whether it stays quiet when nothing is wrong. Without those two, an agent that queries everything would score well.
+
+### Why defects come before text
+
+Suppose the year built were deleted from finished text. It might also appear in another document in a different form, and the label "missing" would then be false. Here the fact is removed before anything is written, so no document can mention it. Every later metric depends on these labels being true.
+
+### What reading the cases found
+
+All the label tests passed on the first full version, but reading the output showed that a damaged field often moved to the bottom of the form. An agent could have scored well by noticing position. It is fixed, and a test now checks it. Passing tests show only that the things you thought of are right.
+
+### Alternatives rejected
+
+- **Asking a model to write the documents.** The text would be more varied, but the labels would no longer be certain, and phase 1 would cost money to run.
+- **A random mix of defects.** It is simpler, but some types could get only one or two cases out of fifty.
+- **Committing all the cases.** Seeds reproduce them. Only eight are committed, and a test checks that they still match.
+
+### What could go wrong
+
+- **The data is too clean.** The documents share a few templates, the spelling is perfect and every list is tidy. Good results here will not carry over to real submissions.
+- **Small groups.** The held-out set has 20 single-defect cases per type. A score of 16 out of 20 has a 95% interval of roughly 58% to 92%.
+- **The dev set is not perfectly balanced.** 31 of its 50 true risks fit the toy appetite, against 1,004 of 2,000 over a wider range of seeds. No dev risk lacks an intruder alarm, so that rule never causes a decline in dev. The seeds were not changed to hide this.
+- **Two defects can overlap.** In seed 30 the conflicting value is in an old survey. Reporting both values is still correct, but the older one is also suspect.
+- **Changing the generator changes the data.** The sample test will fail if that happens. Results recorded before the change can no longer be compared with later ones.
+
+### Check yourself
+
+For each of the seven defects, give an example and the correct response. Then explain why the generator records defects before the text exists.

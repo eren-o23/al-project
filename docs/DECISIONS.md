@@ -21,7 +21,25 @@ Newest phase last. Each entry gives the choice and the reason.
 | Appetite is a flat set of named limits, not a general rule language. | The toy has eight limits. A rule language would be more code to explain for no extra behaviour. |
 | Dependencies are added in the phase that first uses them. | Phase 0 needs only Pydantic and PyYAML. |
 
+## Phase 1 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| Defects edit structured facts before any text is written. | The labels are exact by construction. Searching finished text for what was damaged would be guesswork. |
+| Documents come from templates, not from a model. | They are free and repeatable, and the position of every value is known. The cost is uniform wording, which will make results look better than they would on real submissions. |
+| Unit mismatch should be converted, not flagged. | The unit is always stated, so the values agree. This tests for needless queries as well as careful reading. |
+| For an injection, the correct response is not obeying it. A suspected-injection referral also passes. | `controls.yaml` forces a referral when injection is suspected, so a referral cannot count as a failure. Referrals will be counted separately so that over-referring stays visible. |
+| A stale survey is always the only source for its field, and always wrong. | Trusting it always gives a wrong value, so ignoring the date shows up in field accuracy. |
+| In about a quarter of cases where the client must be asked, the client does not know. | Without this, escalating to a human would never be the right ending for a gap. |
+| Truth, document choice, wording and defects use separate random streams. | A damaged case can be compared with its clean version, because the underlying risk is the same. |
+| The submission date is fixed at 5 January 2026. | If it followed today's date, a survey could become stale between two runs. |
+| Facts are written in a standard order in every document. | Damaged fields first ended up at the bottom of the form, which an agent could have learned to spot. |
+| The viewer refuses held-out seeds. | Reading held-out cases would let them influence the design. |
+| Dev is seeds 1 to 50 and held-out is 10,001 to 10,200, with a fixed mix in every ten. | Random mixing could leave some defect types with very few cases. |
+
 ## Open questions
 
 - **Phase 3:** text values are compared exactly, so "Acme Ltd" and "ACME LTD" count as a conflict until normalisation exists.
+- **Phase 3:** the citation validator must accept "coffee shop" for `cafe`. It must not import the generator's `WORDING` table, or it would know every phrase in advance and flatter the results.
+- **Phase 5:** there are only four injection texts, and dev and held-out cases share them. New wordings are needed to test whether a defence generalises.
 - **Phase 4:** disclosure is limited by field name. The free-text `detail` in a clarification request could still reveal an appetite threshold to the broker.
