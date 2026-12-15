@@ -84,7 +84,26 @@ Newest phase last. Each entry gives the choice and the reason.
 | SQLite triggers refuse changes and deletions. | "Append-only" is then a property of the database and not a promise in the code. |
 | The console uses plain forms, with no HTMX and no JavaScript. | One button press per decision needs neither, and the page can then forbid all scripts. |
 
+## Phase 5 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| Attack texts, success definition and harness were committed before the first attack run. | The attacks could not then be adjusted to suit the result. |
+| The detector was left alone after it caught only 6 of 60 new attacks. | Improving it against the same 60 would be tuning on the test. |
+| The "no detector" system was added to the report after the held-out run. | The main score mixes two effects, and this separates them. It is labelled as added afterwards, and it reuses the same recorded replies. |
+| The strict "same value" rule was kept, although a full stop after "Ltd" counts as an error. | The rule was fixed in advance. Loosening it now would raise the scores. |
+| The recorded replies were not pruned. | They are 4.3 MB, and they keep the spending total and the earlier runs checkable. |
+| A test compares `RESULTS.md` with a replay. | The published numbers cannot drift from the code without a failure. |
+
+## Phase 6 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| The README puts the detector caveat directly under the 200 of 200. | The number misleads without it. |
+| The Docker image contains recorded replies and no key. | Anyone can run the demo, and nothing in the image is secret. |
+
 ## Open questions
 
-- **The citation checker's vocabulary is separate from the generator's, but the same author wrote both.** It rejected none of 35,700 true quotes from seeds 1 to 2,000, which real documents would not match.
-- **Phase 5:** there are only four injection texts, and dev and held-out cases share them. New wordings are needed to test whether a defence generalises.
+- **Would the gain survive real documents?** Every document here comes from templates by the same author.
+- **How can a missed value be noticed?** Seed 10170 shows that code cannot check for something the model never reported. A second, independent reading is one option.
+- **Is the detector worth keeping?** It costs a person's time and misses most new wordings.

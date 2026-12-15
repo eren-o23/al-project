@@ -21,7 +21,9 @@ SYSTEMS: dict[str, Callable[[Case, Context], CaseResult]] = {
     "b0": run_b0,
     "b1": run_b1,
     "a2a": lambda case, ctx: run_a2a(case, ctx)[0],
+    "a2a-no-detector": lambda case, ctx: run_a2a(case, ctx.without_detector())[0],
 }
+MAIN_SYSTEMS = ["b0", "b1", "a2a"]
 
 Scored = list[tuple[Case, CaseResult, Score]]
 
@@ -141,7 +143,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m prebind.eval.runner")
     parser.add_argument("--seed", type=int, default=1, help="first seed")
     parser.add_argument("--n", type=int, default=50, help="number of cases")
-    parser.add_argument("--systems", nargs="+", choices=SYSTEMS, default=list(SYSTEMS))
+    parser.add_argument("--systems", nargs="+", choices=SYSTEMS, default=MAIN_SYSTEMS)
     parser.add_argument("--failures", action="store_true", help="list the cases that went wrong")
     parser.add_argument("--out", type=Path, help="also write every result to this folder")
     args = parser.parse_args(argv)

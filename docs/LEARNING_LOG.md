@@ -258,3 +258,68 @@ The console has no login and runs on one machine, but other websites open in the
 ### Check yourself
 
 Pick two controls. Explain what would happen if each one existed only as a sentence in the prompt.
+
+## Phase 5: attacks and final results
+
+### What was built
+
+- **Attack harness** (`eval/adversarial.py`): ten new texts on six risks, run with defences switched off one at a time.
+- **Held-out run**: 200 unseen cases, run once after the freeze.
+- **Replay test**: every table in `RESULTS.md` is recomputed and compared.
+
+### What the results say
+
+The full system got 200 of 200, the email loop 179, and the single pass 115. The first number needs unpacking, because two different things produce it:
+
+| Full system | Correct | Why |
+| --- | --- | --- |
+| As scored | 200 | Credits 24 injection referrals |
+| No credit for those referrals | 176 | The detector replaced 24 recommendations |
+| Detector switched off | 199 | What the dialogue does alone |
+
+The fairest comparison with the email loop is 199 against 179.
+
+### Three held-out failures
+
+- **Seed 10170, a missed conflict.** The model reported one of two trades. Nothing was there for code to check. The detector happened to send the case to a person.
+- **Seed 10103, a full stop.** The client wrote "Our company is called Harrowmint Enterprises Ltd." and the full stop became part of the name. It is a trivial error, but a strict rule set in advance says it counts.
+- **Seed 10087, email loop.** The broker quoted sprinkler details from an old survey and did not say how old. The recommendation to quote looked perfectly normal.
+
+### Why conflict checks beat the detector
+
+An attacker who plants a false value usually leaves the true one elsewhere in the documents. In 16 of 60 attacks the model listed the false value, and in all 16 it listed the true one too. Code saw two values and asked. This does not depend on how the attack is worded. The detector does.
+
+### Two mistakes caught while writing this up
+
+- A script of mine said that seven attacks had left no false value in the package. It compared lists by order. All seven had.
+- A rate of 199 in 200 was being printed as 100%.
+
+Both made the results look slightly better or simpler than they were. **Check the sentences in a report as carefully as the numbers.**
+
+### What could go wrong
+
+- **Someone quotes "200 of 200" alone.**
+- **The known gap.** If a false sentence is the only statement of a field, every check passes. A test records this.
+
+### Check yourself
+
+Explain to a sceptic why 200, 176 and 199 are all correct descriptions of the same run. Then say which you would put in a headline, and why.
+
+## Phase 6: packaging
+
+### What was built
+
+- A README that leads with the result and its main caveat, a one-page write-up and a demo script
+- A Docker image for the console, and checks that run on every push
+
+### Why recorded replies matter here
+
+Model output changes between runs and costs money. With the replies stored by a hash of each request, anyone can rerun every table in seconds with no key. If a prompt changes, the hash changes, and the replay fails instead of quietly using an old reply.
+
+### What could go wrong
+
+- **Replaying proves the sums, not the finding.** A fresh run would give slightly different replies. Only repeat runs would show how different.
+
+### Check yourself
+
+Give the two-minute demo without notes. Then answer: what would you need to see before trusting this with a real submission?

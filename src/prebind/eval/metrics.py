@@ -150,7 +150,7 @@ def percent(successes: int, total: int) -> str:
     if total == 0:
         return "no cases"
     low, high = wilson(successes, total)
-    d = 1 if total >= 400 else 0  # so that 0 of 900 is not shown as "0% to 0%"
+    d = 1 if total >= 200 else 0  # so that 199 of 200 is not shown as 100%
     return f"{successes}/{total} = {successes / total:.{d}%} ({low:.{d}%} to {high:.{d}%})"
 
 

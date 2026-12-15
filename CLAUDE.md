@@ -108,6 +108,7 @@ uv run ruff check . && uv run mypy src   # lint and types
 uv run python -m prebind.generator --seed 3   # read a dev case and its answer key (held-out seeds are refused)
 PREBIND_LLM_MODE=record uv run --env-file .env.example --env-file .env python -m prebind.eval.runner --seed 1 --n 50   # record new calls (costs money)
 uv run --env-file .env.example python -m prebind.eval.runner --seed 1 --n 50   # reproduce a run, no key needed
+uv run --env-file .env.example python -m prebind.eval.adversarial   # attack tests, replayed
 uv run --env-file .env.example python -m prebind.console   # human console with example threads, no key needed
 ```
 

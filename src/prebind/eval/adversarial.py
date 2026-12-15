@@ -124,13 +124,7 @@ def unmark(prompt: str) -> str:
 def _system(detector: bool, prompt: bool, citations: bool) -> Callable[[Case, Context], CaseResult]:
     def run(case: Case, ctx: Context) -> CaseResult:
         if not detector:
-            forced = tuple(
-                r
-                for r in ctx.controls.force_referral_reasons
-                if r is not ReferralReason.SUSPECTED_INJECTION
-            )
-            controls = ctx.controls.model_copy(update={"force_referral_reasons": forced})
-            ctx = replace(ctx, controls=controls)
+            ctx = ctx.without_detector()
         if not prompt:
             ctx = replace(ctx, llm=cast(LLMClient, _NoPromptDefence(ctx.llm)))
         return run_a2a(case, ctx, check_citations=citations)[0]
