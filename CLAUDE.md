@@ -1,6 +1,6 @@
 # CLAUDE.md: Pre-Bind Desk
 
-Instructions for Claude Code. Read this fully at the start of every session, then read `PLAN.md` for the reasoning behind each part.
+Instructions for Claude Code. Read this fully at the start of every session, then read `PLAN.md` for the reasoning behind each part. `PLAN.md` is a local, gitignored file, so it is not in the public repo. If it is missing, ask for it.
 
 ## What this project is
 
@@ -76,9 +76,10 @@ Messages are Pydantic models with a `type` discriminator:
 - `ClarificationRequest`: underwriter to broker, listing specific gaps or conflicts
 - `ClarificationResponse`: broker to underwriter, with values and citations or an `unknown`
 - `ClientQuery`: broker to the human client, when the answer is not in the documents
-- `Referral`: either agent to a human, with a reason code
+- `ClientResponse`: human client to broker. The reply is a `Document` that joins the broker's store, so values taken from it are cited like any other
+- `Referral`: either agent to a human, with a reason code. The router sends it as `system` when code forces it, for example at the round limit
 - `QuoteReady` / `Decline`: underwriter recommendations with rule-based reasons
-- `HumanAction`: approve, edit or reject; the only way to finalise
+- `HumanAction`: human to `system`; approve, edit or reject; the only way to finalise
 
 Every message has `id`, `thread_id`, `round`, `sender`, `recipient`, `created_at` and `payload`. The thread state machine in `protocol/thread.py` rejects any message that is invalid for the current state.
 
