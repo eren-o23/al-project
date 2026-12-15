@@ -1,0 +1,20 @@
+# Personal planning notes, deliberately not published
+PLAN.md
+
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local state
+*.db
+.DS_Store
+graphify-out/
