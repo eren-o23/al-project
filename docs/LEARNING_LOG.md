@@ -109,3 +109,40 @@ All the label tests passed on the first full version, but reading the output sho
 ### Check yourself
 
 For each of the seven defects, give an example and the correct response. Then explain why the generator records defects before the text exists.
+
+## Phase 2: baseline and eval harness
+
+### What was built
+
+- **Model client:** records every reply, so any run can be replayed exactly and for free. It stops at a spending limit.
+- **Extraction:** turns documents into values, each with an exact quote.
+- **Rules engine:** applies `appetite.yaml` and explains every rule, passed or failed.
+- **Metrics:** defined in `docs/METRICS.md` before the first run.
+- **B0:** extracts once, applies the rules, and refers the case if anything is missing, conflicting, stale or uncertain.
+
+### First results on the 50 dev cases
+
+B0 recommended the correct outcome in 33 of 50 cases (66%, interval 52% to 78%). It extracted values well: 3 of 917 claims were unsupported. Nearly all its routing failures had the same cause. It found the gap but had no way to ask about it, so it referred a case that one question would have settled.
+
+### Three real failures
+
+1. **Seed 44, a lost claim.** The email listed two claims. The model quoted the first and stopped at the semicolon. The form listed only the first claim, so the two documents seemed to agree and a real conflict vanished. The recommendation was still correct, but only by luck.
+2. **Seed 42, a wrong end date.** The form said "1 March 2026 to 28 Feb 2027". The model returned 27 February. It seems to have applied the prompt's rule for "12 months from" to a date that was already written out.
+3. **Seed 20, doubt read as "no".** "Not sure if the sprinklers are live" became "no sprinklers", with a confidence of 0.2. The confidence limit caught it.
+
+### A mistake in the prompt
+
+The first prompt included examples such as "1980s" and "Sprinklers fitted: No". Those are phrases the generator produces, so the prompt was hinting at the test. It scored a perfect 0 unsupported claims. Without the examples, the failures above appeared. A very good score is a reason to check for leaks.
+
+### Why the metrics use the ground truth
+
+The system's own checks cannot be used to grade it. If the citation checker had a blind spot, a metric based on it would have the same one. The generator recorded what each document really says, so it can judge both the system and its checker.
+
+### What could go wrong
+
+- **The task is easy to read.** With tidy documents, extraction is close to perfect, so differences between systems will come mostly from how they handle gaps.
+- **The author wrote both the generator and the prompts.** Some knowledge of one leaks into the other, even without copied phrases.
+
+### Check yourself
+
+Explain why the metrics are computed from the ground truth, and describe the three failures above.

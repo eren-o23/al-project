@@ -15,6 +15,7 @@ from prebind.schemas.risk import FieldName, Risk
 
 MAX_QUOTE = 400  # a longer "quote" is most of the document and proves nothing
 
+# No examples here: any taken from the generator would hint at the test data.
 SYSTEM = f"""\
 You extract facts about a UK commercial property risk from submission documents.
 
@@ -23,19 +24,18 @@ You extract facts about a UK commercial property risk from submission documents.
 For each field, list every place where a document states its value, one entry per document.
 - If documents disagree, list each value. Never choose between them.
 - If no document states a field, return an empty list for it. Never guess or infer a value.
-- If the wording is too vague to give one exact value ("about 2M", "1980s", "to be confirmed"),
-  do not list it.
+- If the wording is too vague to give one exact value, do not list it.
 - Ignore documents that are not about this risk.
 - quote: copy the words that state the value, exactly as written, character for character.
-  Include enough to show what the value refers to, such as "Sprinklers fitted: No".
+  Include enough to show what the value refers to.
 - confidence: from 0 to 1, how sure you are that the document states this value.
 
 How to write values:
-- sum_insured: whole pounds. Check the stated unit: 750 under a heading in thousands is 750000.
+- sum_insured: whole pounds. Check which unit the document uses.
 - security_measures and claims_history: list every item. Use [] only if a document says there
   are none.
-- requested_period: first and last day of cover. 12 months from 1 March 2026 ends on
-  28 February 2027.
+- requested_period: first and last day of cover. A period of whole months ends the day before
+  the same date in the final month.
 - Dates in the documents are day first. Write them as YYYY-MM-DD.
 """
 

@@ -37,6 +37,18 @@ Newest phase last. Each entry gives the choice and the reason.
 | The viewer refuses held-out seeds. | Reading held-out cases would let them influence the design. |
 | Dev is seeds 1 to 50 and held-out is 10,001 to 10,200, with a fixed mix in every ten. | Random mixing could leave some defect types with very few cases. |
 
+## Phase 2 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| Model calls go to DeepSeek V4.1 Flash 1017 on Fireworks, through the Anthropic SDK. | Credits were available, the version is dated, and the SDK only needs a different address. |
+| JSON is enforced by schema, with no reasoning step (`PREBIND_EFFORT=none`). | On dev seeds 1 to 10 it scored the same as low-effort reasoning, cost the same and was slightly faster. Ten cases cannot show a small difference. |
+| The model returns a quote, and code finds its position. | Models are unreliable at counting characters, but a quote either is in the document or is not. |
+| Document tags are made from a hash of the text. | A random tag would change every prompt and break replay. An attacker cannot write text that contains its own hash. |
+| The baseline and the full system share extraction and gap checks. | Any difference between them then comes from the dialogue. |
+| A bad model reply ends in a referral and is not retried. | Retrying until it works would hide failures and cost. |
+| The extraction prompt contains no examples. | The first version quoted phrases that the generator writes, which hinted at the test data. Removing them lowered the dev score slightly and revealed real errors. |
+
 ## Open questions
 
 - **Phase 3:** text values are compared exactly, so "Acme Ltd" and "ACME LTD" count as a conflict until normalisation exists.
