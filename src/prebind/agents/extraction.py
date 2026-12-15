@@ -2,11 +2,10 @@
 
 import json
 from collections.abc import Sequence
-from typing import Annotated, Any
+from typing import Annotated, Any, Protocol
 
 from pydantic import BaseModel, JsonValue, RootModel, TypeAdapter, ValidationError
 
-from prebind.llm.client import Completion, LLMClient
 from prebind.llm.prompts import DATA_RULE, wrap_documents
 from prebind.schemas.base import Strict
 from prebind.schemas.documents import Citation, Document
@@ -40,9 +39,20 @@ How to write values:
 """
 
 
+class JsonModel(Protocol):
+    def ask[T: BaseModel](
+        self, model: type[T], *, system: str, prompt: str, schema: dict[str, Any] | None = None
+    ) -> T: ...
+
+
+class Rejected(Strict):
+    field: FieldName
+    reason: str
+
+
 class Extraction(Strict):
     assertions: tuple[Assertion, ...]
-    rejected: tuple[str, ...]  # why each unusable item was dropped
+    rejected: tuple[Rejected, ...]  # items dropped because the quote or value was unusable
 
 
 class _Reply(RootModel[dict[str, Any]]):
@@ -82,6 +92,12 @@ def _reply_schema() -> dict[str, Any]:
 REPLY_SCHEMA = _reply_schema()
 
 
+def _schema_for(fields: Sequence[FieldName]) -> dict[str, Any]:
+    names = [f.value for f in FieldName if f in fields]
+    properties = {n: REPLY_SCHEMA["properties"][n] for n in names}
+    return REPLY_SCHEMA | {"properties": properties, "required": names}
+
+
 class _Found(BaseModel):
     value: JsonValue
     doc_id: str
@@ -89,21 +105,26 @@ class _Found(BaseModel):
     confidence: float
 
 
-def extract(llm: LLMClient, documents: Sequence[Document]) -> tuple[Extraction, Completion]:
-    reply, completion = llm.complete_json(
-        _Reply, system=SYSTEM, prompt=wrap_documents(documents), schema=REPLY_SCHEMA
-    )
+def extract(
+    llm: JsonModel,
+    documents: Sequence[Document],
+    fields: Sequence[FieldName] = tuple(FieldName),
+    note: str = "",
+) -> Extraction:
+    """Find `fields` in `documents`. `note` is extra guidance from our own code."""
+    prompt = wrap_documents(documents) + (f"\n\n{note}" if note else "")
+    reply = llm.ask(_Reply, system=SYSTEM, prompt=prompt, schema=_schema_for(fields))
     texts = {d.doc_id: d.text for d in documents}
     assertions, rejected = [], []
-    for field in FieldName:
+    for field in fields:
         items = reply.root.get(field.value, [])
         for item in items if isinstance(items, list) else [items]:
             try:
                 assertions.append(_assertion(field, _Found.model_validate(item), texts))
             except (ValidationError, ValueError) as error:
-                reason = str(error).splitlines()[0]
-                rejected.append(f"{field}: {reason}: {json.dumps(item)[:200]}")
-    return Extraction(assertions=tuple(assertions), rejected=tuple(rejected)), completion
+                reason = f"{str(error).splitlines()[0]}: {json.dumps(item)[:200]}"
+                rejected.append(Rejected(field=field, reason=reason))
+    return Extraction(assertions=tuple(assertions), rejected=tuple(rejected))
 
 
 def _assertion(field: FieldName, found: _Found, texts: dict[str, str]) -> Assertion:

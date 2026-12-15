@@ -130,6 +130,11 @@ class LLMClient:
                     f.write(json.dumps({"key": key, "reply": completion.model_dump()}) + "\n")
         return completion
 
+    def ask[T: BaseModel](
+        self, model: type[T], *, system: str, prompt: str, schema: Request | None = None
+    ) -> T:
+        return self.complete_json(model, system=system, prompt=prompt, schema=schema)[0]
+
     def complete_json[T: BaseModel](
         self, model: type[T], *, system: str, prompt: str, schema: Request | None = None
     ) -> tuple[T, Completion]:

@@ -25,3 +25,9 @@ def wrap_document(document: Document) -> str:
 
 def wrap_documents(documents: Iterable[Document]) -> str:
     return "\n\n".join(wrap_document(d) for d in documents)
+
+
+def wrap_data(text: str) -> str:
+    """The same protection for any other text that came from outside."""
+    tag = f"document-{hashlib.sha256(text.encode()).hexdigest()[:16]}"
+    return f"<{tag}>\n{text}\n</{tag}>"

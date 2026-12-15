@@ -45,6 +45,14 @@ Attack success is defined with the attack tests in phase 5.
 
 The baseline (B0) has no dialogue. It can only refer a case with gaps, so its final package is its first one. It is scored as correct when a referral is the right ending.
 
+## The email-loop baseline
+
+The email loop (B1) passes free text between a broker and an underwriter, as people do now. Its values are read out of the final email conversation with the same extraction step and the same rules engine.
+
+Its citations can only point at its own emails. For B1, a claim is therefore **unsupported** when no submission document and no client reply states that value at all. This is easier to satisfy than the test for the other systems, which must also cite the right place.
+
+Its handoff package is read from the broker's first email. That reading is only for scoring, so its cost is left out.
+
 ## Statistics
 
 - Proportions are shown as a count and a Wilson 95% interval.
@@ -54,4 +62,4 @@ The baseline (B0) has no dialogue. It can only refer a case with gaps, so its fi
 
 ## Changes after the first run
 
-None.
+- Before B1 was first run, the section on how it is scored was added.

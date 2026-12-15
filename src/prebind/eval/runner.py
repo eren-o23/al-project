@@ -9,14 +9,19 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from pathlib import Path
 
-from prebind.eval.baselines import run_b0
+from prebind.eval.a2a import run_a2a
+from prebind.eval.baselines import run_b0, run_b1
 from prebind.eval.context import Context
 from prebind.eval.metrics import CaseResult, Score, dump_results, mcnemar, percent, score
 from prebind.generator import Case, dataset_case
 from prebind.llm.client import LLMClient
 
 ROOT = Path(__file__).parents[3]
-SYSTEMS: dict[str, Callable[[Case, Context], CaseResult]] = {"b0": run_b0}
+SYSTEMS: dict[str, Callable[[Case, Context], CaseResult]] = {
+    "b0": run_b0,
+    "b1": run_b1,
+    "a2a": lambda case, ctx: run_a2a(case, ctx)[0],
+}
 
 Scored = list[tuple[Case, CaseResult, Score]]
 

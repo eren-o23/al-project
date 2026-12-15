@@ -146,3 +146,61 @@ The system's own checks cannot be used to grade it. If the citation checker had 
 ### Check yourself
 
 Explain why the metrics are computed from the ground truth, and describe the three failures above.
+
+## Phase 3: two agents and the protocol
+
+### What was built
+
+- **Citation checker** (`protocol/validate.py`): does the quoted text really support the value?
+- **Thread** (`protocol/thread.py`): the state machine that decides which message may come next.
+- **Broker and underwriter agents**, and a simulated client that answers from the truth or admits it does not know.
+- **B1**, the email-style baseline: the same roles and model, writing free text.
+
+### One thread from start to finish (dev seed 44)
+
+The email lists two claims. The form lists only one. This is the case where B0 lost a claim without noticing.
+
+| Step | What happened | What enforced it |
+| --- | --- | --- |
+| Read | The model quoted only the first claim from the email | |
+| Check | The quote stopped at a semicolon, so the claims field was withheld | Citation checker |
+| 1. `SubmissionPackage` | Sent with nine fields and no claims history | Schema: an uncited value cannot be sent |
+| 2. `ClarificationRequest` | Claims history is missing | Gap finder, in code; the model worded the question |
+| 3. `ClientQuery` | The broker read again, could not settle it, and asked | Broker: answer from documents or ask |
+| 4. `ClientResponse` | The client listed both claims | Saved as a document |
+| 5. `ClarificationResponse` | Both claims, citing the reply | Citation checker, again in the router |
+| 6. `QuoteReady` | All eight rules passed | Rules engine |
+| Waiting | Nothing more happens without a person | State machine |
+
+### Dev results after tuning
+
+| | B0, single pass | B1, email loop | Full system |
+| --- | --- | --- | --- |
+| Correct recommendation | 33 of 50 | 47 of 50 | 50 of 50 |
+| Cost per case | $0.0020 | about $0.004 | $0.0027 |
+
+The full system beats B0 clearly. Its lead over B1 is three cases (p = 0.25), which is not evidence of a difference. The held-out run is four times larger.
+
+### The straw man
+
+B1 first scored 13 of 50. Reading its emails showed why. Its underwriter refused to take the client's word and demanded surveys. The full system never does that, because its code accepts a client's answer, but nobody had told B1. With the same conventions it scored 47. Had the first number been published, it would have claimed a large benefit for the design that was really a mistake in the baseline. **When your own system wins by a lot, check the loser first.**
+
+### How B1 still fails
+
+- **Seed 7:** the broker quoted security details from a 2020 survey and did not mention the date. The underwriter had no way to know. In the full system, the document's date travels with it.
+- **Seed 20:** the client said there were sprinklers. The emails then argued for six rounds about whether they were "live and maintained".
+
+### Alternatives rejected
+
+- **Letting agents write whole messages.** Less code, but a model could then forge the sender or the round.
+- **Retrying a failed citation until it passes.** The protocol already has a way to handle doubt, which is to ask.
+
+### What could go wrong
+
+- **The checker knows this data too well.** The same author wrote the generator and the checker's vocabulary. Real wording would cause false rejections and extra questions.
+- **The simulated client is ideal.** It answers every question fully and at once.
+- **A perfect dev score means the task is too easy to show the system's limits.**
+
+### Check yourself
+
+Trace the thread above without looking, and say which component enforced each step.

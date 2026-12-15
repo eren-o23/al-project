@@ -1,14 +1,14 @@
-"""Phase 3 acceptance tests for rules 2 and 5. Function names are provisional."""
+"""Phase 3 acceptance tests for rules 2 and 5, written in phase 0."""
 
 from typing import Any
 
 import pytest
 
+from prebind.protocol.thread import InvalidTransition, Thread
+from prebind.protocol.validate import CitationError, check_citation
 from prebind.schemas.documents import Citation, Document
 from prebind.schemas.messages import MESSAGE_ADAPTER, Assertion
 from prebind.schemas.risk import FieldName
-
-pytestmark = pytest.mark.phase(3)
 
 Examples = dict[str, dict[str, Any]]
 FORM = Document(
@@ -30,8 +30,6 @@ def sum_insured(value: int, span: tuple[int, int], doc_id: str = "form_01") -> A
 
 
 def test_citation_matches_after_normalisation() -> None:
-    from prebind.protocol.validate import check_citation
-
     assert FORM.text[13:23] == "£2,000,000"
     check_citation(sum_insured(2_000_000, (13, 23)), [FORM])
 
@@ -47,23 +45,17 @@ def test_citation_matches_after_normalisation() -> None:
     ],
 )
 def test_false_citations_are_rejected(assertion: Assertion) -> None:
-    from prebind.protocol.validate import CitationError, check_citation
-
     with pytest.raises(CitationError):
         check_citation(assertion, [FORM])
 
 
 def test_thread_rejects_a_message_that_is_invalid_for_its_state(examples: Examples) -> None:
-    from prebind.protocol.thread import InvalidTransition, Thread
-
     thread = Thread("thr_0001", max_rounds=6)
     with pytest.raises(InvalidTransition):
         thread.post(MESSAGE_ADAPTER.validate_python(examples["QuoteReady"]))
 
 
 def test_only_a_human_action_closes_a_thread(examples: Examples) -> None:
-    from prebind.protocol.thread import Thread
-
     thread = Thread("thr_0001", max_rounds=6)
     for number, type_ in enumerate(["SubmissionPackage", "QuoteReady"], start=1):
         example = examples[type_] | {"id": f"msg_{number:04}"}
@@ -77,8 +69,6 @@ def test_only_a_human_action_closes_a_thread(examples: Examples) -> None:
 
 
 def test_round_limit_refers_the_thread_to_a_human(examples: Examples) -> None:
-    from prebind.protocol.thread import Thread
-
     thread = Thread("thr_0001", max_rounds=1)
     sequence = [
         ("SubmissionPackage", 0),

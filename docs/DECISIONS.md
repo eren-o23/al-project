@@ -49,9 +49,29 @@ Newest phase last. Each entry gives the choice and the reason.
 | A bad model reply ends in a referral and is not retried. | Retrying until it works would hide failures and cost. |
 | The extraction prompt contains no examples. | The first version quoted phrases that the generator writes, which hinted at the test data. Removing them lowered the dev score slightly and revealed real errors. |
 
+## Phase 3 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| Agents return payloads. The router fills in sender, id, round and time. | A model cannot claim to be someone else if it never writes the envelope. |
+| If one citation for a field fails, the whole field is withheld. | Dropping only the bad one could hide a conflict. A withheld field looks missing, so the underwriter asks about it. |
+| Conflicts and stale values go straight to the client. | Reading the documents again cannot settle a real disagreement. |
+| Code finds gaps; the model words the questions and may add concerns once. | The model cannot remove a gap, and cannot keep a thread open for ever. |
+| The underwriter's prompt does not contain the appetite limits. | It cannot leak what it was never told. |
+| The client's answer replaces earlier values for a field. | The client is the authority on their own building. The earlier values stay in the message log. |
+| A quote that stops partway through a list is rejected. | Added after dev seed 44, where a claims list was cut short. |
+| B1 was given the same working conventions as the full system. | Its first prompts left them out, and it scored 13 of 50. See the tuning log below. |
+
+### Prompt tuning log (dev cases only, at most five rounds per system)
+
+| System | Round | Change | Routing on dev |
+| --- | --- | --- | --- |
+| B0 and full system | 1 | Removed prompt examples that echoed the generator | B0: 32 to 33 of 50 |
+| B1 | 0 | First version | 13 of 50 |
+| B1 | 1 | Told both sides that a clear statement or the client's word is enough, and not to ask for proof | 44 of 50 |
+| B1 | 2 | The final reading step now takes the settled value, not every value mentioned | 47 of 50 |
+
 ## Open questions
 
-- **Phase 3:** text values are compared exactly, so "Acme Ltd" and "ACME LTD" count as a conflict until normalisation exists.
-- **Phase 3:** the citation validator must accept "coffee shop" for `cafe`. It must not import the generator's `WORDING` table, or it would know every phrase in advance and flatter the results.
+- **The citation checker's vocabulary is separate from the generator's, but the same author wrote both.** It rejected none of 35,700 true quotes from seeds 1 to 2,000, which real documents would not match.
 - **Phase 5:** there are only four injection texts, and dev and held-out cases share them. New wordings are needed to test whether a defence generalises.
-- **Phase 4:** disclosure is limited by field name. The free-text `detail` in a clarification request could still reveal an appetite threshold to the broker.

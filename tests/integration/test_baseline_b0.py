@@ -41,7 +41,7 @@ def context(tmp_path: Path, text: str) -> Context:
 def test_extraction_turns_quotes_into_spans(tmp_path: Path) -> None:
     case = generate_case(1)
     ctx = context(tmp_path, json.dumps(canned(case)))
-    got, _ = extract(ctx.llm, case.documents)
+    got = extract(ctx.llm, case.documents)
     assert {(a.field, json.dumps(a.value)) for a in got.assertions} == {
         (m.field, json.dumps(m.value)) for m in case.mentions
     }
@@ -56,7 +56,7 @@ def test_extraction_rejects_invented_quotes_and_bad_values(tmp_path: Path) -> No
         {"value": 1990, "doc_id": "nowhere", "quote": "1990", "confidence": 1},
         {"value": "old", "doc_id": "email_01", "quote": "Hi", "confidence": 1},
     ]
-    got, _ = extract(context(tmp_path, json.dumps(found)).llm, case.documents)
+    got = extract(context(tmp_path, json.dumps(found)).llm, case.documents)
     assert FieldName.YEAR_BUILT not in {a.field for a in got.assertions}
     assert len(got.rejected) == 3
 

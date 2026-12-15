@@ -28,6 +28,8 @@ class CaseResult(Strict):
     final: tuple[Assertion, ...] = ()
     raised: tuple[FieldName, ...] = ()
     client_answers: dict[str, tuple[FieldName, ...]] = {}  # reply doc_id -> fields it answers
+    told_by_client: tuple[FieldName, ...] = ()  # used only when cites_sources is False
+    cites_sources: bool = True  # False for the email loop, whose citations are its own emails
     rounds: int = 0
     calls: int = 0
     input_tokens: int = 0
@@ -101,6 +103,12 @@ def _supported(case: Case, result: CaseResult, claim: Assertion) -> bool:
         truth = case.truth.model_dump(mode="json")[claim.field.value]
         answered = result.client_answers[claim.citation.doc_id]
         return claim.field in answered and _same(claim.value, truth)
+    if not result.cites_sources:
+        truth = case.truth.model_dump(mode="json")[claim.field.value]
+        told = claim.field in result.told_by_client and _same(claim.value, truth)
+        return told or any(
+            m.field is claim.field and _same(m.value, claim.value) for m in case.mentions
+        )
     start, end = claim.citation.span
     return any(
         m.field is claim.field
