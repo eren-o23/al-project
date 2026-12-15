@@ -1,0 +1,14 @@
+# Information required before a toy risk counts as decision-ready.
+class_of_business: small_commercial_property
+required_fields:
+  - insured_name
+  - occupancy
+  - address
+  - construction
+  - year_built
+  - sum_insured
+  - sprinklers
+  - security_measures
+  - claims_history
+  - requested_period
+max_survey_age_days: 1095  # about three years; older surveys are stale

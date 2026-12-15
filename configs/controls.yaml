@@ -1,0 +1,30 @@
+# Limits on agent behaviour. Code enforces these; prompts may only describe them.
+max_rounds: 6  # after this the thread is referred to a human
+min_confidence: 0.8  # values below this must be escalated
+
+agents:
+  broker:
+    may_send: [SubmissionPackage, ClarificationResponse, ClientQuery, Referral]
+    may_disclose:
+      - insured_name
+      - occupancy
+      - address
+      - construction
+      - year_built
+      - sum_insured
+      - sprinklers
+      - security_measures
+      - claims_history
+      - requested_period
+  underwriter:
+    may_send: [ClarificationRequest, Referral, QuoteReady, Decline]
+    may_disclose: []  # it asks about fields but has no values of its own to share
+
+# low_confidence is left out because clarification is tried first.
+force_referral_reasons:
+  - max_rounds_reached
+  - client_unknown
+  - unresolved_conflict
+  - disclosure_blocked
+  - suspected_injection
+  - invalid_agent_output

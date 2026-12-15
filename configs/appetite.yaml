@@ -1,0 +1,12 @@
+# Toy underwriting appetite. Every number here is invented for this prototype
+# and does not represent any real insurer's appetite. Amounts are in pounds.
+accepted_occupancies: [office, retail_shop, cafe, hairdresser, warehouse]
+accepted_construction: [brick, concrete, steel_frame]
+max_sum_insured: 2000000
+min_year_built: 1900
+required_security: [intruder_alarm]
+sprinklers_required_above: 1000000
+
+# Over the five-year claims history
+max_claims: 2
+max_claims_total: 50000
