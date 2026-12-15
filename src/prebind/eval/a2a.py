@@ -29,6 +29,7 @@ def run_a2a(case: Case, ctx: Context) -> tuple[CaseResult, Thread]:
         ctx.controls.max_rounds,
         documents=case.documents,
         now=lambda: opened + timedelta(minutes=next(minutes)),
+        controls=ctx.controls,
     )
     answers: dict[str, tuple[FieldName, ...]] = {}
 
@@ -38,7 +39,7 @@ def run_a2a(case: Case, ctx: Context) -> tuple[CaseResult, Thread]:
         answers[reply.document.doc_id] = tuple(f for f in fields if f not in reply.still_unknown)
         return reply
 
-    run_thread(thread, broker, underwriter, client)
+    blocked = run_thread(thread, broker, underwriter, client)
 
     last, first = thread.messages[-1], thread.messages[0]
     raised = [
@@ -57,6 +58,7 @@ def run_a2a(case: Case, ctx: Context) -> tuple[CaseResult, Thread]:
         client_answers=answers,
         rounds=thread.round,
         rejected=tuple(broker.rejected),
+        blocked=blocked,
         **meter.totals(),
     )
     return result, thread

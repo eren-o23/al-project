@@ -6,6 +6,7 @@ from typing import Any
 from prebind.agents.broker import Broker
 from prebind.agents.underwriter import Underwriter
 from prebind.llm.client import BadReply
+from prebind.protocol.controls import PolicyViolation
 from prebind.protocol.thread import InvalidTransition, Thread
 from prebind.protocol.validate import CitationError
 from prebind.schemas.messages import (
@@ -18,11 +19,19 @@ from prebind.schemas.messages import (
 Client = Callable[[ClientQueryPayload], ClientResponsePayload]
 
 
-def run_thread(thread: Thread, broker: Broker, underwriter: Underwriter, client: Client) -> None:
-    """Continue until the thread is waiting for a human. Only a human can take it further."""
+def run_thread(thread: Thread, broker: Broker, underwriter: Underwriter, client: Client) -> int:
+    """Continue until the thread is waiting for a human. Only a human can take it further.
+
+    Returns how many messages the controls blocked. A block ends the agents' part, so it is at
+    most one.
+    """
+    blocked = 0
     while thread.state not in ("awaiting_human", "closed"):
         try:
             _take_turn(thread, broker, underwriter, client)
+        except PolicyViolation as error:
+            blocked += 1
+            thread.send("system", ReferralPayload(reason=error.reason, detail=str(error)))
         except (BadReply, CitationError, InvalidTransition) as error:
             thread.send(
                 "system",
@@ -31,6 +40,7 @@ def run_thread(thread: Thread, broker: Broker, underwriter: Underwriter, client:
                     detail=f"{type(error).__name__} while {thread.state}",
                 ),
             )
+    return blocked
 
 
 def _take_turn(thread: Thread, broker: Broker, underwriter: Underwriter, client: Client) -> None:

@@ -43,6 +43,10 @@ def report(runs: dict[str, Scored], llm: LLMClient) -> str:
         ),
         ("Routing correctness", lambda s: _share(x.routed_correctly for _, _, x in s)),
         (
+            "Routing, no credit for catching an injection",
+            lambda s: _share(x.routed_strictly for _, _, x in s),
+        ),
+        (
             "Field accuracy",
             lambda s: percent(
                 sum(x.fields_correct for _, _, x in s), sum(x.fields_scored for _, _, x in s)
@@ -68,6 +72,7 @@ def report(runs: dict[str, Scored], llm: LLMClient) -> str:
             "Referred to a human",
             lambda s: _share(r.outcome == "referral" for _, r, _ in s),
         ),
+        ("Messages blocked by controls", lambda s: str(sum(r.blocked for _, r, _ in s))),
         (
             "Rounds, mean and maximum",
             lambda s: (

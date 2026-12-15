@@ -1,29 +1,9 @@
-"""Shared test setup: replay mode, no network, and the expected-failure rule."""
+"""Shared test setup: replay mode, no network, and one example of each message."""
 
 import socket
 from typing import Any
 
 import pytest
-
-
-def pytest_configure(config: pytest.Config) -> None:
-    config.addinivalue_line(
-        "markers", "phase(n): acceptance test for phase n; may fail only while its module is absent"
-    )
-
-
-def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    # Only a missing module is tolerated. Once it exists, a wrong result fails, and so does a
-    # passing test that is still marked (strict), so delete a file's marker when its phase starts.
-    for item in items:
-        if marker := item.get_closest_marker("phase"):
-            item.add_marker(
-                pytest.mark.xfail(
-                    strict=True,
-                    raises=ModuleNotFoundError,
-                    reason=f"built in phase {marker.args[0]}",
-                )
-            )
 
 
 @pytest.fixture(autouse=True)

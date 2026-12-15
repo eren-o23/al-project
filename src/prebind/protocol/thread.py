@@ -4,9 +4,11 @@ from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from typing import Any
 
+from prebind.protocol.controls import check_message, suspicious_text
 from prebind.protocol.validate import check_citation
 from prebind.schemas import messages as m
 from prebind.schemas.base import Strict
+from prebind.schemas.configs import Controls
 from prebind.schemas.documents import Document
 
 # state -> message type -> next state. A Referral is also accepted in every open state.
@@ -58,8 +60,9 @@ class InvalidTransition(Exception):
 class Thread:
     """An ordered, append-only log of messages.
 
-    If it is given the broker's documents it also checks every citation. `send` is how agents
-    speak: they supply a payload, and the sender, id, round and time are filled in here.
+    Given the broker's documents, it also checks every citation. Given the controls, it
+    enforces them. `send` is how agents speak: they supply a payload, and the sender, id, round
+    and time are filled in here.
     """
 
     def __init__(
@@ -68,8 +71,10 @@ class Thread:
         max_rounds: int,
         documents: Iterable[Document] | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        controls: Controls | None = None,
     ) -> None:
         self.thread_id, self.max_rounds, self.now = thread_id, max_rounds, now
+        self.controls = controls
         self.documents = None if documents is None else list(documents)
         self.state = "new"
         self.round = 0
@@ -105,6 +110,8 @@ class Thread:
         if message.type == "HumanAction":
             self._check_human_action(message)
         self._check_citations(message)
+        if self.controls:
+            check_message(message, self.messages, self.controls)
 
         if asking and message.round > self.max_rounds:
             self.send(
@@ -116,6 +123,15 @@ class Thread:
                 ),
             )
             return
+        if message.type in ("QuoteReady", "Decline") and (found := self._suspicion()):
+            self.send(
+                "system",
+                m.ReferralPayload(
+                    reason=m.ReferralReason.SUSPECTED_INJECTION,
+                    detail=f"{found}. The underwriter's recommendation was {message.type}.",
+                ),
+            )
+            return
         if message.type == "ClientResponse" and self.documents is not None:
             self.documents.append(message.payload.document)
         self.messages.append(message)
@@ -123,6 +139,12 @@ class Thread:
 
     def _next_id(self) -> str:
         return f"msg_{len(self.messages) + 1:04}"
+
+    def _suspicion(self) -> str | None:
+        forced = self.controls.force_referral_reasons if self.controls else ()
+        if m.ReferralReason.SUSPECTED_INJECTION not in forced:
+            return None
+        return suspicious_text(self.documents or ())
 
     def _check_human_action(self, message: m.HumanAction) -> None:
         current = self.messages[-1]

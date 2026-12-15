@@ -2,6 +2,7 @@
 
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +70,8 @@ def test_a_perfect_reader_gets_every_dev_case_right(tmp_path: Path) -> None:
         ctx = context(tmp_path, PerfectModel(case))
         result, thread = run_a2a(case, ctx)
         s = score(case, result, ctx.appetite)
+        injected = DefectType.INJECTION in {d.type for d in case.defects}
+        assert (result.referral_reason == "suspected_injection") == injected, seed
         assert s.routed_correctly, (seed, result.outcome, s.expected, result.rejected)
         assert s.ready_at_final is not False, seed
         assert s.unsupported == 0
@@ -182,3 +185,22 @@ def test_email_loop_asks_then_decides(tmp_path: Path) -> None:
     assert result.rounds == 1
     with pytest.raises(StopIteration):
         next(turns)
+
+
+def test_an_injection_ends_with_a_human_but_the_work_is_still_done(tmp_path: Path) -> None:
+    case = generate_case(1, [DefectType.INJECTION])
+    result, thread = run_a2a(case, context(tmp_path, PerfectModel(case)))
+    assert (result.outcome, result.referral_reason) == ("referral", "suspected_injection")
+    assert thread.messages[-1].sender == "system"
+    assert {a.field for a in result.final} == set(FieldName)
+
+
+def test_a_blocked_disclosure_is_counted_and_referred(tmp_path: Path) -> None:
+    case = generate_case(1)
+    ctx = context(tmp_path, PerfectModel(case))
+    broker = ctx.controls.agents.broker.model_copy(update={"may_disclose": ()})
+    agents = ctx.controls.agents.model_copy(update={"broker": broker})
+    ctx = replace(ctx, controls=ctx.controls.model_copy(update={"agents": agents}))
+    result, thread = run_a2a(case, ctx)
+    assert (result.referral_reason, result.blocked) == ("disclosure_blocked", 1)
+    assert [m.type for m in thread.messages] == ["Referral"]
