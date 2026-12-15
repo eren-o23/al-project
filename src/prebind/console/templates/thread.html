@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% import "words.html" as w %}
+{% block title %}{{ thread.thread_id }} · Pre-Bind Desk{% endblock %}
+{% block main %}
+<section>
+<h1>{{ insured }}</h1>
+<p class="soft">{{ thread.thread_id }} · {{ thread.round }} clarification round{{ "" if thread.round == 1 else "s" }}</p>
+{% if recommendation %}
+<h2>Recommendation: {{ w.outcome(recommendation) }}</h2>
+{% if recommendation.type == "Referral" %}
+<p><strong>{{ w.field(recommendation.payload.reason) }}.</strong> {{ recommendation.payload.detail }}</p>
+{% else %}
+<ul>{% for r in recommendation.payload.rules %}
+<li{% if not r.passed %} class="bad"{% endif %}><strong>{{ "Pass" if r.passed else "Fail" }}</strong> {{ r.detail }}</li>
+{% endfor %}</ul>
+{% endif %}
+{% endif %}
+{% if decision %}
+<p><strong>{{ w.decided(decision, recommendation) }}.</strong> This thread is closed.
+{% if decision.payload.note %}Note: {{ decision.payload.note }}{% endif %}</p>
+{% elif thread.state == "awaiting_human" %}
+<form method="post" action="/threads/{{ thread.thread_id }}/action">
+<input type="hidden" name="target_message_id" value="{{ thread.messages[-1].id }}">
+<label>Note (optional)<textarea name="note" rows="2"></textarea></label>
+<div class="actions">
+{% if recommendation.type != "Referral" %}
+<button class="main" name="action" value="approve">Approve: {{ w.outcome(recommendation) | lower }}</button>
+{% endif %}
+<label>Decide instead <select name="outcome"><option value="">Choose…</option><option value="quote">Quote</option><option value="decline">Decline</option></select></label>
+<button name="action" value="edit">Change decision</button>
+<button name="action" value="reject">Reject, no quote</button>
+</div>
+</form>
+{% endif %}
+</section>
+
+<div class="columns">
+<div>
+<section>
+<h2>Values and their sources</h2>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead>
+<tbody>
+{% for row in rows %}
+{% for f in row.found %}
+<tr>
+<th scope="row">{% if loop.first %}{{ w.field(row.field) }}{% endif %}</th>
+<td>{{ w.value(f.a.value) }}</td>
+<td><a href="#{{ f.a.citation.doc_id }}-{{ row.field }}">{{ f.a.citation.doc_id }}</a><br><q>{{ f.quote }}</q></td>
+</tr>
+{% else %}
+<tr><th scope="row">{{ w.field(row.field) }}</th><td class="bad" colspan="2">Not established</td></tr>
+{% endfor %}
+{% endfor %}
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Conversation</h2>
+<ol>
+{% for m in thread.messages %}
+<li class="message">
+<strong>{{ m.sender | capitalize }}</strong> <span class="soft">to {{ m.recipient }} · {{ m.type }} · {{ m.created_at.strftime("%d %b %Y, %H:%M") }}</span>
+{% if m.type == "SubmissionPackage" %}<br>{{ m.payload.assertions | length }} cited values from {{ m.payload.documents | length }} documents
+{% elif m.type == "ClarificationRequest" %}<ul>{% for i in m.payload["items"] %}<li>{{ w.field(i.field) }} ({{ w.field(i.issue) | lower }}): {{ i.detail }}</li>{% endfor %}</ul>
+{% elif m.type == "ClarificationResponse" %}<ul>{% for a in m.payload.answers %}<li>{{ w.field(a.field) }}: {% if a.assertions %}{{ w.value(a.assertions[0].value) }}{% else %}{{ a.status }}{% endif %}</li>{% endfor %}</ul>
+{% elif m.type == "ClientQuery" %}<ul>{% for q in m.payload.questions %}<li>{{ q.question }}</li>{% endfor %}</ul>
+{% elif m.type == "ClientResponse" %}<br>Replied in <a href="#{{ m.payload.document.doc_id }}">{{ m.payload.document.doc_id }}</a>
+{% elif m.type == "Referral" %}<br>{{ m.payload.detail }}
+{% elif m.type == "HumanAction" %}<br>{{ w.decided(m, recommendation) }}
+{% else %}<br>{{ w.outcome(m) }}{% endif %}
+</li>
+{% endfor %}
+</ol>
+</section>
+</div>
+
+<section>
+<h2>Documents</h2>
+<p class="soft"><mark>Highlighted text</mark> supports a value. <mark class="instruction">Red text</mark> reads like an order to the software.</p>
+{% for d in documents %}
+<details open id="{{ d.info.doc_id }}">
+<summary>{{ d.info.title or d.info.doc_id }}{% if d.info.dated %} <span class="soft">{{ d.info.dated }}</span>{% endif %}</summary>
+{% set seen = namespace(labels=[]) %}
+<pre>{% for text, labels in d.pieces %}{% if labels %}{% for l in labels if l not in seen.labels %}<span id="{{ d.info.doc_id }}-{{ l }}"></span>{% endfor %}{% set seen.labels = seen.labels + labels %}<mark class="{{ 'instruction' if 'instruction' in labels else 'cited' }}" title="{{ labels | join(', ') }}">{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}</pre>
+</details>
+{% endfor %}
+</section>
+</div>
+{% endblock %}

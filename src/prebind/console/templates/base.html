@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Pre-Bind Desk{% endblock %}</title>
+<style>
+:root { color-scheme: light dark;
+  --bg: light-dark(#f6f7f5, #141816); --card: light-dark(#fff, #1d2320);
+  --ink: light-dark(#1b2420, #e6ebe7); --soft: light-dark(#57635d, #9aa8a0);
+  --line: light-dark(#d9dfda, #333c37); --accent: light-dark(#17594a, #7cc9b2);
+  --mark: light-dark(#fdeeb3, #5a4a12); --bad: light-dark(#a3281c, #f09a8e);
+  --badmark: light-dark(#fbd5cf, #6a241b); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1280px; margin: auto; padding: 1rem 1.5rem; }
+header { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+header a { font-weight: 650; text-decoration: none; }
+header span, .soft { color: var(--soft); }
+a { color: var(--accent); }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .75rem .45rem 0; border-top: 1px solid var(--line); }
+thead th { border-top: 0; color: var(--soft); font-weight: 500; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; margin: 0; }
+q { color: var(--soft); overflow-wrap: anywhere; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+mark:target { outline: 2px solid var(--accent); }
+mark.instruction { background: var(--badmark); }
+.bad { color: var(--bad); }
+ol { list-style: none; margin: 0; padding: 0; }
+li.message { border-top: 1px solid var(--line); padding: .6rem 0; }
+li.message:first-child { border-top: 0; }
+ul { margin: .25rem 0; padding-left: 1.2rem; }
+details { border-top: 1px solid var(--line); padding: .6rem 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; margin-bottom: .25rem; }
+form { display: grid; gap: .75rem; margin-top: 1rem; }
+textarea, select, button { font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: .45rem .7rem; }
+textarea { width: 100%; }
+button { cursor: pointer; font-weight: 600; }
+button.main { background: var(--accent); color: var(--card); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<header><a href="/">Pre-Bind Desk</a>
+<span>Research prototype. Every name, document and figure here is invented.</span></header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

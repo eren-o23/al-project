@@ -1,0 +1,17 @@
+{% macro field(name) %}{{ (name | string).replace("_", " ") | capitalize }}{% endmacro %}
+{% macro value(v) -%}
+{% if v is sameas true %}Yes{% elif v is sameas false %}No
+{% elif v is mapping %}{{ v.start }} to {{ v.end }}
+{% elif v is sequence and v is not string %}
+{%- if not v %}None{% endif %}
+{%- for x in v %}{% if x is mapping %}{% for y in x.values() %}{% if y is number %}£{{ "{:,}".format(y) }}{% else %}{{ y }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{{ x.replace("_", " ") }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}
+{% elif v is number and v > 9999 %}£{{ "{:,}".format(v) }}
+{% elif v is string %}{{ v.replace("_", " ") }}
+{% else %}{{ v }}{% endif %}
+{%- endmacro %}
+{% macro outcome(m) %}{{ {"QuoteReady": "Ready to quote", "Decline": "Decline", "Referral": "Referred to you"}[m.type] }}{% endmacro %}
+{% macro decided(d, recommendation) -%}
+{% if d.payload.action == "approve" %}Approved: {{ outcome(recommendation) | lower }}
+{%- elif d.payload.action == "edit" %}Changed to: {{ d.payload.outcome }}
+{%- else %}Rejected, no quote{% endif %}
+{%- endmacro %}

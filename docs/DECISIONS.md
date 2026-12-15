@@ -71,6 +71,19 @@ Newest phase last. Each entry gives the choice and the reason.
 | B1 | 1 | Told both sides that a clear statement or the client's word is enough, and not to ask for proof | 44 of 50 |
 | B1 | 2 | The final reading step now takes the settled value, not every value mentioned | 47 of 50 |
 
+## Phase 4 (2026-12-15)
+
+| Decision | Reason |
+| --- | --- |
+| The thread enforces the controls, not the agents. | Every message passes through one place, so an agent cannot skip a check. |
+| Completeness and confidence are checked again before a recommendation, from the message log. | The underwriter agent already checks them, but a limit should not depend on the agent it limits. |
+| Instruction-like text is found with a list of phrases. | It is simple to explain and test. It is also easy to get round, so it only adds a warning. It was committed before the phase 5 attacks were written. |
+| A suspected injection replaces the recommendation, after the work is done. | The human sees the full package and what the recommendation was, next to the suspicious text. |
+| Routing is also reported without credit for catching an injection. | Only the full system has a detector, so the allowance could flatter it. On dev the stricter score is 43 of 50 instead of 50. |
+| Loading a thread replays every message through the state machine. | Stored data is checked as strictly as new data, with no second code path. |
+| SQLite triggers refuse changes and deletions. | "Append-only" is then a property of the database and not a promise in the code. |
+| The console uses plain forms, with no HTMX and no JavaScript. | One button press per decision needs neither, and the page can then forbid all scripts. |
+
 ## Open questions
 
 - **The citation checker's vocabulary is separate from the generator's, but the same author wrote both.** It rejected none of 35,700 true quotes from seeds 1 to 2,000, which real documents would not match.

@@ -204,3 +204,57 @@ B1 first scored 13 of 50. Reading its emails showed why. Its underwriter refused
 ### Check yourself
 
 Trace the thread above without looking, and say which component enforced each step.
+
+## Phase 4: controls and console
+
+### What was built
+
+- **Controls** (`protocol/controls.py`): limits from `controls.yaml`, applied to every message.
+- **Injection detector**: a list of phrases that read like orders to software.
+- **Store** (`console/store.py`): threads in SQLite, where messages can only be added.
+- **Console** (`console/app.py`): read a thread, follow each value to its source, and decide.
+
+### Each control and the test that tries to break it
+
+| Control | Attempt | Result |
+| --- | --- | --- |
+| Message types | A broker without permission sends a package | Blocked, nothing recorded |
+| Disclosure | A package includes a field the broker may not share | Blocked |
+| Confidence limit | A recommendation rests on a value with 0.5 confidence | Blocked |
+| Completeness | A recommendation is made with fields missing | Blocked |
+| Round limit | A seventh round of questions | Replaced by a referral |
+| Suspected injection | A recommendation when a document gives orders | Replaced by a referral |
+| Human only | An agent tries to act after the recommendation | Refused by the state machine |
+
+On the 50 dev cases nothing was blocked, because the agents' own code already keeps to the limits. The controls matter when that code or a setting is wrong.
+
+### What the detector costs
+
+It caught all the injections in the dev set, but I could read those four texts while writing it, so that proves little. It raised no false alarm on 8,526 clean documents, which also come from my own generator.
+
+It also has a price. In seven dev cases it replaced a correct recommendation with a referral, so a person has extra work. Whether that is worth it depends on how often real attacks happen, which this project cannot say.
+
+### Why a local page still needs security
+
+The console has no login and runs on one machine, but other websites open in the same browser could still send requests to it. So:
+
+- **Forms from other sites are refused**, using the `Origin` header that browsers add.
+- **Unknown host names are refused**, so another site cannot point its own name at this machine.
+- **The page cannot be put in a frame**, where a person could be tricked into pressing Approve.
+- **Document text is escaped and scripts are forbidden**, because a document is written by a stranger.
+
+### Alternatives rejected
+
+- **Stopping as soon as an injection is found.** That would leave the human with no extracted values to work from.
+- **Asking a model to detect injections.** It would read the attack too, and could be fooled by it.
+- **HTMX.** Nothing on the page needs to update without a reload.
+
+### What could go wrong
+
+- **Rewording beats the detector.** Phase 5 measures this.
+- **The confidence limit trusts the model's own number**, and models are often confident when wrong.
+- **There is no record of who decided.** A real system needs user accounts.
+
+### Check yourself
+
+Pick two controls. Explain what would happen if each one existed only as a sentence in the prompt.

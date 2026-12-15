@@ -32,8 +32,8 @@ This is a portfolio project by one student. It is built from a public descriptio
 
 - Python 3.12, managed with `uv`
 - Pydantic v2 for every schema (risk, messages, configs)
-- FastAPI plus Jinja2 plus HTMX for the human console (no heavy front-end framework)
-- SQLite for thread storage, with plain `sqlite3` or SQLModel
+- FastAPI plus Jinja2 for the human console, with plain HTML forms and no JavaScript
+- SQLite for thread storage, with plain `sqlite3`
 - Anthropic Python SDK, wrapped by `llm/client.py` and pointed at Fireworks' compatible endpoint by `PREBIND_BASE_URL`. The model name comes from `PREBIND_MODEL` and must not be hard-coded. Settings are in `.env.example`; the key goes in `.env`.
 - pytest, ruff and mypy (strict on `schemas/` and `protocol/`)
 - Docker for the final demo
@@ -108,7 +108,7 @@ uv run ruff check . && uv run mypy src   # lint and types
 uv run python -m prebind.generator --seed 3   # read a dev case and its answer key (held-out seeds are refused)
 PREBIND_LLM_MODE=record uv run --env-file .env.example --env-file .env python -m prebind.eval.runner --seed 1 --n 50   # record new calls (costs money)
 uv run --env-file .env.example python -m prebind.eval.runner --seed 1 --n 50   # reproduce a run, no key needed
-uv run uvicorn prebind.console.app:app --reload   # human console
+uv run --env-file .env.example python -m prebind.console   # human console with example threads, no key needed
 ```
 
 ## Definition of done for any task
