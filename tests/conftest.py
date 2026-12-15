@@ -13,7 +13,8 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    # Only a missing module is tolerated. Once the module exists, these are ordinary tests.
+    # Only a missing module is tolerated. Once it exists, a wrong result fails, and so does a
+    # passing test that is still marked (strict), so delete a file's marker when its phase starts.
     for item in items:
         if marker := item.get_closest_marker("phase"):
             item.add_marker(
